@@ -154,17 +154,17 @@ const isBlog = currentPath.startsWith('/blog');
     border-color: var(--md-tertiary-border);
   }
 
-  /* Theme icon swap */
-  .theme-toggle .icon-sun {
+  /* Theme icon swap (Dark default shows sun; Light shows moon) */
+  .theme-toggle .icon-moon {
     display: none;
   }
 
-  :global([data-theme='dark']) .theme-toggle .icon-sun {
+  :global([data-theme='light']) .theme-toggle .icon-sun {
+    display: none;
+  }
+
+  :global([data-theme='light']) .theme-toggle .icon-moon {
     display: block;
-  }
-
-  :global([data-theme='dark']) .theme-toggle .icon-moon {
-    display: none;
   }
 </style>
 
@@ -172,8 +172,8 @@ const isBlog = currentPath.startsWith('/blog');
   const themeToggle = document.getElementById('theme-toggle');
   themeToggle?.addEventListener('click', () => {
     const current = document.documentElement.getAttribute('data-theme');
-    const next = current === 'dark' ? 'light' : 'dark';
+    const next = current === 'light' ? 'dark' : 'light';
     document.documentElement.setAttribute('data-theme', next);
-    localStorage.setItem('theme', next);
+    localStorage.setItem('theme-v2', next);
   });
 </script>

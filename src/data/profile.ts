@@ -35,7 +35,7 @@ export const profile = {
   fullName: "Akmal Rafi Nursya'bani",
   shortName: 'Akmal Rafi',
   initials: 'AR',
-  role: 'Android Developer · Kotlin & Jetpack Compose',
+  role: 'Android Developer · Kotlin & Jetpack Compose · Indonesia',
   availability: 'Available for work',
   greeting: 'Hey there, nice to meet you...',
   heroHeadlinePrefix: 'Crafting thoughtful',
@@ -59,15 +59,15 @@ export const profile = {
     'UI/UX & Product Docs',
   ],
   softSkills: [
-    'Learn-Then-Adapt',
+    'Never-ending Learning',
     'User Research & Empathy',
-    'Developer Handoff',
+    'Information Architecture',
     'Technical Documentation',
-    'Operations & Problem Solving',
+    'Teamwork & Problem Solving',
   ],
   aboutParagraphs: [
-    'I am an Information Systems graduate with hands-on experience in Android application development using Kotlin, Jetpack Compose, and MVVM architecture. I enjoy bridging design and engineering — turning user research and product goals into functional mobile apps, clear user stories, and maintainable codebases.',
-    'With a background spanning UI/UX design, software engineering, and real-world small business operations (where I built and deployed a digital POS system for daily retail workflows), I bring both technical rigor and practical product empathy to every project I deliver.',
+    'I am an Information Systems graduate and Master Student of Management, pursuing on marketing concentration, with hands-on experience in Android application development using Kotlin, Jetpack Compose, and MVVM architecture. With a background in design and engineering, I turned user research and product goals into functional mobile apps, clear user stories, and maintainable codebases.',
+    'With a background spanning UI/UX design, software engineering, and real-world small business operations (where I built and deployed a digital POS system for daily retail workflows), I bring both technical and practical product empathy to every project I deliver.',
   ],
   aboutPillars: [
     {
@@ -185,7 +185,7 @@ export const profile = {
       location: 'Cibinong, West Java, Indonesia',
       period: 'April 2026 – Present',
       status: 'active',
-      statusLabel: 'In Transit · Active',
+      statusLabel: 'Current',
       trackingCode: 'WRK-02',
       highlights: [
         'Built and implemented a digital Point of Sale (POS) system to record daily transactions and track sales data.',
@@ -199,7 +199,7 @@ export const profile = {
       location: 'Jakarta, Indonesia',
       period: 'August 2025 – April 2026',
       status: 'completed',
-      statusLabel: 'Delivered · Completed',
+      statusLabel: '',
       trackingCode: 'WRK-01',
       highlights: [
         "Conducted user research to create data-driven designs for the company's digital product.",

@@ -2,7 +2,7 @@
 import { profile } from '../data/profile';
 ---
 
-<section id="contact" class="section" aria-labelledby="contact-heading">
+<section id="contact" class="section reveal" aria-labelledby="contact-heading">
   <div class="container">
     <div class="contact-card m3-card">
       <div class="contact-info">
@@ -94,7 +94,7 @@ import { profile } from '../data/profile';
               <path d="m22 2-7 20-4-9-9-4Z" />
               <path d="M22 2 11 13" />
             </svg>
-            Compose Email to Akmal
+            Send Email
           </button>
           <p id="form-feedback" class="form-feedback" aria-live="polite"></p>
         </div>
@@ -155,15 +155,13 @@ import { profile } from '../data/profile';
 
   .linkedin-btn {
     width: fit-content;
-    background: var(--md-tertiary-container);
-    border-color: var(--md-tertiary-border);
-    color: var(--md-on-tertiary-container);
+    background: var(--md-surface-container-low);
   }
 
   .linkedin-btn:hover {
-    background: var(--md-tertiary);
-    border-color: var(--md-tertiary);
-    color: var(--md-on-tertiary);
+    background: var(--md-tertiary-container);
+    border-color: transparent;
+    color: var(--md-on-tertiary-container);
   }
 
   .contact-form {
