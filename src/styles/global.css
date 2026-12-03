@@ -7,7 +7,7 @@
   color-scheme: dark;
 
   /* M3 Tonal Surface Palette (Dark — Default from #212523) */
-  --md-surface: #212523;
+  --md-surface: #171919;
   --md-surface-dim: #1a1e1c;
   --md-surface-container-lowest: #1c201e;
   --md-surface-container-low: #272c29;
@@ -238,6 +238,35 @@ html.js-reveal .reveal {
 html.js-reveal .reveal.is-visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* Cursor-Following Coming Soon Popup */
+.cursor-popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 300;
+  pointer-events: none;
+  padding: 0.36rem 0.78rem;
+  border-radius: var(--md-radius-full);
+  background: var(--md-tertiary-container);
+  color: var(--md-on-tertiary-container);
+  border: 1px solid var(--md-tertiary-border);
+  box-shadow: var(--md-shadow-md);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, 6px) scale(0.95);
+  transition:
+    opacity 150ms var(--ease-standard),
+    transform 150ms var(--ease-standard);
+}
+
+.cursor-popup.visible {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
 }
 
 /* Layout Utilities */

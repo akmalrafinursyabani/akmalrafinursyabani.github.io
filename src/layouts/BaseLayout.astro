@@ -54,6 +54,9 @@ const {
       <slot />
     </main>
     <Footer />
+    <div id="cursor-popup" class="cursor-popup" role="tooltip" aria-hidden="true">
+      Coming Soon!
+    </div>
 
     <script>
       const revealEls = document.querySelectorAll<HTMLElement>('.reveal');
@@ -77,6 +80,69 @@ const {
       } else {
         revealEls.forEach((el) => el.classList.add('is-visible'));
       }
+
+      // Cursor-following "Coming Soon!" popup below the cursor on hover (plus focus/tap support)
+      const popup = document.getElementById('cursor-popup');
+      const soonTriggers = document.querySelectorAll<HTMLElement>('[data-coming-soon]');
+      let tapTimer: number | undefined;
+
+      function positionPopup(x: number, y: number) {
+        if (!popup) return;
+        const margin = 64;
+        const clampedX = Math.max(margin, Math.min(window.innerWidth - margin, x));
+        const clampedY = Math.min(window.innerHeight - 44, y);
+        popup.style.left = `${clampedX}px`;
+        popup.style.top = `${clampedY}px`;
+      }
+
+      function showPopup(text: string, x: number, y: number) {
+        if (!popup) return;
+        popup.textContent = text;
+        positionPopup(x, y);
+        popup.classList.add('visible');
+        popup.setAttribute('aria-hidden', 'false');
+      }
+
+      function hidePopup() {
+        if (!popup) return;
+        popup.classList.remove('visible');
+        popup.setAttribute('aria-hidden', 'true');
+      }
+
+      soonTriggers.forEach((trigger) => {
+        const label = trigger.dataset.comingSoon || 'Coming Soon!';
+
+        trigger.addEventListener('pointerenter', (e) => {
+          if (e.pointerType === 'touch') return;
+          showPopup(label, e.clientX, e.clientY + 20);
+        });
+
+        trigger.addEventListener('pointermove', (e) => {
+          if (e.pointerType === 'touch') return;
+          positionPopup(e.clientX, e.clientY + 20);
+        });
+
+        trigger.addEventListener('pointerleave', () => {
+          hidePopup();
+        });
+
+        trigger.addEventListener('focus', () => {
+          const rect = trigger.getBoundingClientRect();
+          showPopup(label, rect.left + rect.width / 2, rect.bottom + 10);
+        });
+
+        trigger.addEventListener('blur', () => {
+          hidePopup();
+        });
+
+        trigger.addEventListener('click', (e) => {
+          e.preventDefault();
+          const rect = trigger.getBoundingClientRect();
+          showPopup(label, rect.left + rect.width / 2, rect.bottom + 10);
+          window.clearTimeout(tapTimer);
+          tapTimer = window.setTimeout(hidePopup, 1800);
+        });
+      });
     </script>
   </body>
 </html>

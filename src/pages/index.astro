@@ -35,7 +35,17 @@ import { profile } from '../data/profile';
                 <path d="M5 12h14M13 5l7 7-7 7" />
               </svg>
             </a>
+            {/* Blog route temporarily disabled while Coming Soon:
             <a href="/blog" class="btn btn-tonal">Read My Blog</a>
+            */}
+            <button
+              type="button"
+              class="btn btn-tonal btn-soon"
+              aria-disabled="true"
+              data-coming-soon="Coming Soon!"
+            >
+              Read My Blog
+            </button>
           </div>
         </div>
 
@@ -295,6 +305,15 @@ import { profile } from '../data/profile';
     flex-wrap: wrap;
     gap: 0.75rem;
     margin-top: 0.4rem;
+  }
+
+  .btn-soon {
+    cursor: default;
+    opacity: 0.78;
+  }
+
+  .btn-soon:hover {
+    opacity: 0.92;
   }
 
   .hero-side {

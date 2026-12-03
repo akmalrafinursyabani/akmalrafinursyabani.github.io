@@ -21,6 +21,7 @@ const isBlog = currentPath.startsWith('/blog');
         >
           Home
         </a>
+        {/* Blog route temporarily disabled while Coming Soon — restore href="/blog" when ready:
         <a
           href="/blog"
           class:list={['nav-link', { active: isBlog }]}
@@ -28,6 +29,15 @@ const isBlog = currentPath.startsWith('/blog');
         >
           Blog
         </a>
+        */}
+        <button
+          type="button"
+          class="nav-link nav-link-soon"
+          aria-disabled="true"
+          data-coming-soon="Coming Soon!"
+        >
+          Blog
+        </button>
       </div>
 
       <div class="nav-actions">
@@ -134,6 +144,18 @@ const isBlog = currentPath.startsWith('/blog');
   .nav-link.active {
     background: var(--md-primary-container);
     color: var(--md-on-primary-container);
+  }
+
+  .nav-link-soon {
+    border: none;
+    background: transparent;
+    cursor: default;
+    opacity: 0.72;
+  }
+
+  .nav-link-soon:hover {
+    opacity: 1;
+    color: var(--md-on-surface-variant);
   }
 
   .nav-actions {

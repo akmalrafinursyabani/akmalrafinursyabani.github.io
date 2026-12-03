@@ -14,7 +14,15 @@ const year = new Date().getFullYear();
 
     <div class="footer-links" aria-label="Footer navigation">
       <a href="/">Home</a>
-      <a href="/blog">Blog</a>
+      {/* <a href="/blog">Blog</a> */}
+      <button
+        type="button"
+        class="footer-soon-btn"
+        aria-disabled="true"
+        data-coming-soon="Coming Soon!"
+      >
+        Blog
+      </button>
       <a href="/#certifications">Certifications</a>
       <a href="/#experience">Experience</a>
       <a href="/#contact">Contact</a>
@@ -64,6 +72,18 @@ const year = new Date().getFullYear();
 
   .footer-links a:hover {
     color: var(--md-primary);
+  }
+
+  .footer-soon-btn {
+    border: none;
+    background: transparent;
+    padding: 0;
+    cursor: default;
+    opacity: 0.72;
+  }
+
+  .footer-soon-btn:hover {
+    opacity: 1;
   }
 
   .footer-bottom {
