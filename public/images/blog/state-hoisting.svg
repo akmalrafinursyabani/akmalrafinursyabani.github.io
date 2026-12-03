@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" fill="none">
+  <rect width="1280" height="720" fill="#EEF4EF"/>
+  <circle cx="1060" cy="580" r="240" fill="#CEEBD6" opacity="0.8"/>
+  <rect x="112" y="108" width="1056" height="504" rx="36" fill="#FFFFFF" stroke="#C8D5CB" stroke-width="2"/>
+  <rect x="164" y="164" width="206" height="44" rx="22" fill="#CEEBD6"/>
+  <text x="267" y="192" text-anchor="middle" fill="#0B2E1B" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="16" font-weight="700">JETPACK COMPOSE</text>
+  <text x="164" y="294" fill="#141C16" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="48" font-weight="800">From UI/UX Handoff</text>
+  <text x="164" y="354" fill="#1F4E35" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="48" font-weight="800">to Clean State Hoisting</text>
+  <text x="164" y="420" fill="#3E4C42" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="22">Bridging Figma specs and predictable MVVM Compose screens without friction.</text>
+  <rect x="164" y="476" width="430" height="86" rx="22" fill="#F6F9F6" stroke="#C8D5CB" stroke-width="2"/>
+  <circle cx="212" cy="519" r="18" fill="#1F4E35"/>
+  <text x="248" y="514" fill="#141C16" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="18" font-weight="700">UiState flows down</text>
+  <text x="248" y="540" fill="#3E4C42" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="14">Single source of truth from ViewModel</text>
+  <rect x="622" y="476" width="430" height="86" rx="22" fill="#CEEBD6"/>
+  <circle cx="670" cy="519" r="18" fill="#0B2E1B"/>
+  <text x="706" y="514" fill="#0B2E1B" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="18" font-weight="700">Events bubble up</text>
+  <text x="706" y="540" fill="#1F4E35" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="14">Testable, reusable stateless Composables</text>
+</svg>

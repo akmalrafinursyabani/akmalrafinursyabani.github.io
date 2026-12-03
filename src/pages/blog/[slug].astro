@@ -1,0 +1,364 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ImageLightbox from '../../components/ImageLightbox.astro';
+import {
+  estimateReadingTime,
+  formatPostDate,
+  formatPostDateTime,
+  getRelatedPosts,
+  slugifyCategory,
+} from '../../utils/blog';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post, allPosts: posts },
+  }));
+}
+
+const { post, allPosts } = Astro.props;
+const { Content } = await render(post);
+const categorySlug = slugifyCategory(post.data.category);
+const readTime = estimateReadingTime(post.body);
+const relatedPosts = getRelatedPosts(post, allPosts, 3);
+---
+
+<BaseLayout
+  title={`${post.data.title} — Akmal Rafi Nursya'bani`}
+  description={post.data.description}
+  currentPath={`/blog/${post.id}`}
+>
+  <article class="article-page">
+    <div class="container article-container">
+      <a href="/blog" class="back-link">← Back to Blog</a>
+
+      <!-- 1. Heading -->
+      <header class="article-header">
+        <h1 class="article-title">{post.data.title}</h1>
+        <p class="article-lead">{post.data.description}</p>
+
+        <!-- 2. Date Time and Category Chips -->
+        <div class="article-meta">
+          <div class="article-meta-time">
+            <time datetime={post.data.pubDate.toISOString()}>
+              {formatPostDateTime(post.data.pubDate)}
+            </time>
+            <span aria-hidden="true">·</span>
+            <span>{readTime}</span>
+          </div>
+
+          <div class="article-chips" aria-label="Categories and tags">
+            <a href={`/blog/category/${categorySlug}`} class="chip chip-active">
+              {post.data.category}
+            </a>
+            {post.data.tags.map((tag) => (
+              <span class="chip">{tag}</span>
+            ))}
+          </div>
+        </div>
+      </header>
+
+      <!-- 3. Image 16:9 with Click to Expand -->
+      <figure class="hero-figure">
+        <button
+          type="button"
+          class="hero-expand-btn"
+          data-lightbox-src={post.data.heroImage}
+          data-lightbox-alt={post.data.heroImageAlt}
+          aria-label={`Expand image: ${post.data.heroImageAlt}`}
+        >
+          <img
+            src={post.data.heroImage}
+            alt={post.data.heroImageAlt}
+            class="article-hero-img"
+          />
+          <span class="expand-badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+            </svg>
+            Click to expand
+          </span>
+        </button>
+        <figcaption class="hero-caption">{post.data.heroImageAlt}</figcaption>
+      </figure>
+
+      <!-- 4. Content (Adaptive 16–18px, 1.5 Line Height) -->
+      <div class="article-body m3-card">
+        <div class="prose">
+          <Content />
+        </div>
+      </div>
+
+      <!-- 5. Related Articles -->
+      {relatedPosts.length > 0 && (
+        <section class="related-section" aria-labelledby="related-heading">
+          <div class="related-header">
+            <h2 id="related-heading" class="related-title">Related Articles</h2>
+            <a href="/blog" class="related-all-link">Browse all →</a>
+          </div>
+
+          <div class="related-grid">
+            {relatedPosts.map((rel) => {
+              const relCatSlug = slugifyCategory(rel.data.category);
+              return (
+                <article class="related-card m3-card">
+                  <a href={`/blog/${rel.id}`} class="related-thumb-link">
+                    <img
+                      src={rel.data.heroImage}
+                      alt={rel.data.heroImageAlt}
+                      class="related-thumb"
+                      loading="lazy"
+                    />
+                  </a>
+                  <div class="related-body">
+                    <div class="related-meta">
+                      <a href={`/blog/category/${relCatSlug}`} class="chip chip-tonal related-chip">
+                        {rel.data.category}
+                      </a>
+                      <time datetime={rel.data.pubDate.toISOString()} class="related-date">
+                        {formatPostDate(rel.data.pubDate)}
+                      </time>
+                    </div>
+                    <h3 class="related-card-title">
+                      <a href={`/blog/${rel.id}`}>{rel.data.title}</a>
+                    </h3>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+      )}
+    </div>
+  </article>
+
+  <ImageLightbox />
+</BaseLayout>
+
+<style>
+  .article-page {
+    padding-top: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+  }
+
+  .article-container {
+    max-width: 900px;
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--md-primary);
+  }
+
+  .back-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .article-header {
+    margin-top: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .article-title {
+    margin: 0;
+    font-size: clamp(1.85rem, 1.35rem + 2.1vw, 2.85rem);
+    font-weight: 800;
+    line-height: 1.14;
+    letter-spacing: -0.03em;
+    color: var(--md-on-surface);
+  }
+
+  .article-lead {
+    margin: 0;
+    font-size: clamp(1rem, 0.95rem + 0.3vw, 1.16rem);
+    color: var(--md-on-surface-variant);
+    line-height: 1.55;
+  }
+
+  .article-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding-top: 0.35rem;
+  }
+
+  .article-meta-time {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--md-on-surface-variant);
+  }
+
+  .article-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .hero-figure {
+    margin: clamp(1.5rem, 1.1rem + 1.5vw, 2.25rem) 0 0;
+  }
+
+  .hero-expand-btn {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 1px solid var(--md-outline-variant);
+    border-radius: var(--md-radius-lg);
+    overflow: hidden;
+    background: var(--md-surface-container);
+    cursor: zoom-in;
+    box-shadow: var(--md-shadow-sm);
+  }
+
+  .article-hero-img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    transition: transform var(--duration-med) var(--ease-standard);
+  }
+
+  .hero-expand-btn:hover .article-hero-img {
+    transform: scale(1.015);
+  }
+
+  .expand-badge {
+    position: absolute;
+    right: 1rem;
+    bottom: 1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.9rem;
+    border-radius: var(--md-radius-full);
+    background: rgba(20, 28, 22, 0.82);
+    color: #ffffff;
+    font-size: var(--text-xs);
+    font-weight: 650;
+    backdrop-filter: blur(8px);
+  }
+
+  .hero-caption {
+    margin-top: 0.6rem;
+    font-size: var(--text-xs);
+    color: var(--md-on-surface-variant);
+    text-align: center;
+  }
+
+  .article-body {
+    margin-top: clamp(1.5rem, 1.1rem + 1.5vw, 2.25rem);
+    padding: clamp(1.4rem, 1rem + 2.2vw, 2.75rem);
+  }
+
+  .article-body .prose {
+    margin-inline: auto;
+  }
+
+  .related-section {
+    margin-top: clamp(2.75rem, 2rem + 2.5vw, 4rem);
+  }
+
+  .related-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.15rem;
+  }
+
+  .related-title {
+    margin: 0;
+    font-size: var(--text-h2);
+    font-weight: 750;
+    letter-spacing: -0.02em;
+  }
+
+  .related-all-link {
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--md-primary);
+  }
+
+  .related-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.1rem;
+  }
+
+  .related-card {
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .related-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--md-shadow-md);
+  }
+
+  .related-thumb-link {
+    display: block;
+    border-bottom: 1px solid var(--md-outline-variant);
+    background: var(--md-surface-container);
+  }
+
+  .related-thumb {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  .related-body {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .related-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+  }
+
+  .related-chip {
+    min-height: 26px;
+    padding: 0.15rem 0.6rem;
+    font-size: 0.72rem;
+  }
+
+  .related-date {
+    font-size: 0.74rem;
+    color: var(--md-on-surface-variant);
+    font-weight: 600;
+  }
+
+  .related-card-title {
+    margin: 0;
+    font-size: 0.98rem;
+    font-weight: 750;
+    line-height: 1.32;
+  }
+
+  .related-card-title a:hover {
+    color: var(--md-primary);
+  }
+
+  @media (max-width: 820px) {
+    .related-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

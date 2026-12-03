@@ -1,0 +1,111 @@
+---
+---
+
+<dialog id="m3-lightbox" class="lightbox-dialog" aria-label="Expanded image viewer">
+  <div class="lightbox-frame">
+    <div class="lightbox-toolbar">
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+      <button
+        type="button"
+        id="lightbox-close"
+        class="btn-icon lightbox-close-btn"
+        aria-label="Close expanded image"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    <div class="lightbox-img-wrap">
+      <img id="lightbox-img" src="" alt="" />
+    </div>
+  </div>
+</dialog>
+
+<style>
+  .lightbox-dialog {
+    padding: 0;
+    border: none;
+    background: transparent;
+    max-width: min(94vw, 1100px);
+    max-height: 92dvh;
+    width: 100%;
+    overflow: visible;
+  }
+
+  .lightbox-dialog::backdrop {
+    background: rgba(12, 20, 14, 0.78);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .lightbox-frame {
+    background: var(--md-surface-container-low);
+    border: 1px solid var(--md-outline-variant);
+    border-radius: var(--md-radius-lg);
+    overflow: hidden;
+    box-shadow: var(--md-shadow-md);
+  }
+
+  .lightbox-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    background: var(--md-surface-container);
+    border-bottom: 1px solid var(--md-outline-variant);
+  }
+
+  .lightbox-caption {
+    margin: 0;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--md-on-surface);
+  }
+
+  .lightbox-img-wrap {
+    padding: clamp(0.5rem, 1.5vw, 1.25rem);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--md-surface);
+  }
+
+  .lightbox-img-wrap img {
+    max-height: 76dvh;
+    width: auto;
+    height: auto;
+    border-radius: var(--md-radius-sm);
+    object-fit: contain;
+  }
+</style>
+
+<script>
+  const dialog = document.getElementById('m3-lightbox') as HTMLDialogElement | null;
+  const imgEl = document.getElementById('lightbox-img') as HTMLImageElement | null;
+  const captionEl = document.getElementById('lightbox-caption');
+  const closeBtn = document.getElementById('lightbox-close');
+
+  function openLightbox(src: string, alt: string) {
+    if (!dialog || !imgEl) return;
+    imgEl.src = src;
+    imgEl.alt = alt;
+    if (captionEl) captionEl.textContent = alt;
+    dialog.showModal();
+  }
+
+  document.addEventListener('click', (event) => {
+    const trigger = (event.target as HTMLElement | null)?.closest<HTMLElement>('[data-lightbox-src]');
+    if (!trigger) return;
+    const src = trigger.getAttribute('data-lightbox-src');
+    const alt = trigger.getAttribute('data-lightbox-alt') || 'Expanded preview';
+    if (src) openLightbox(src, alt);
+  });
+
+  closeBtn?.addEventListener('click', () => dialog?.close());
+
+  dialog?.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+</script>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" fill="none">
+  <rect width="1280" height="720" fill="#E6F1E8"/>
+  <circle cx="210" cy="140" r="210" fill="#CEEBD6" opacity="0.85"/>
+  <rect x="112" y="108" width="1056" height="504" rx="36" fill="#FFFFFF" stroke="#C8D5CB" stroke-width="2"/>
+  <rect x="164" y="164" width="256" height="44" rx="22" fill="#CEEBD6"/>
+  <text x="292" y="192" text-anchor="middle" fill="#0B2E1B" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="16" font-weight="700">ANDROID ARCHITECTURE</text>
+  <text x="164" y="290" fill="#141C16" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="48" font-weight="800">On-Device OCR &amp; TFLite</text>
+  <text x="164" y="350" fill="#1F4E35" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="48" font-weight="800">Inside BiteGuard AI</text>
+  <text x="164" y="418" fill="#3E4C42" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="22">Separating camera capture, local allergen profiles, and model inference cleanly.</text>
+  <rect x="164" y="476" width="280" height="84" rx="20" fill="#EDF3EE"/>
+  <text x="304" y="512" text-anchor="middle" fill="#1F4E35" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="18" font-weight="700">CameraX + OCR</text>
+  <text x="304" y="538" text-anchor="middle" fill="#3E4C42" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="14">Ingredient label capture</text>
+  <path d="M460 518H508" stroke="#1F4E35" stroke-width="4" stroke-linecap="round"/>
+  <rect x="524" y="476" width="280" height="84" rx="20" fill="#CEEBD6"/>
+  <text x="664" y="512" text-anchor="middle" fill="#0B2E1B" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="18" font-weight="700">TFLite Inference</text>
+  <text x="664" y="538" text-anchor="middle" fill="#1F4E35" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="14">Hidden allergen matching</text>
+  <path d="M820 518H868" stroke="#1F4E35" stroke-width="4" stroke-linecap="round"/>
+  <rect x="884" y="476" width="228" height="84" rx="20" fill="#1F4E35"/>
+  <text x="998" y="512" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="18" font-weight="700">Compose UI</text>
+  <text x="998" y="538" text-anchor="middle" fill="#CEEBD6" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="14">Clear safety alert</text>
+</svg>

@@ -1,0 +1,582 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CertificationShowcase from '../components/CertificationShowcase.astro';
+import TrackerTimeline from '../components/TrackerTimeline.astro';
+import ContactSection from '../components/ContactSection.astro';
+import ImageLightbox from '../components/ImageLightbox.astro';
+import { profile } from '../data/profile';
+---
+
+<BaseLayout currentPath="/">
+  <!-- 1. Welcome Text Hero (Hybrid Floating Pill + Bento Grid) -->
+  <section class="hero-section" aria-labelledby="hero-heading">
+    <div class="container">
+      <div class="hero-bento">
+        <div class="hero-main m3-card">
+          <div class="availability-pill">
+            <span class="availability-dot" aria-hidden="true"></span>
+            {profile.availability}
+          </div>
+
+          <p class="hero-greeting">{profile.greeting}</p>
+
+          <h1 id="hero-heading" class="hero-title">
+            {profile.heroHeadlinePrefix}
+            <span class="hero-highlight">{profile.heroHeadlineHighlight}</span>
+            {profile.heroHeadlineSuffix}
+          </h1>
+
+          <p class="hero-subcopy">{profile.heroSubcopy}</p>
+
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary">
+              Talk With Me
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </a>
+            <a href="/blog" class="btn btn-tonal">Read My Blog</a>
+          </div>
+        </div>
+
+        <aside class="hero-side" aria-label="Profile snapshot">
+          <div class="profile-card m3-card">
+            <div class="profile-card-top">
+              <img
+                src={profile.avatar}
+                alt={`Portrait of ${profile.fullName}`}
+                width="96"
+                height="96"
+                class="hero-avatar"
+              />
+              <div>
+                <div class="profile-card-name">{profile.fullName}</div>
+                <div class="profile-card-role">Android Developer</div>
+                <div class="profile-card-loc">{profile.location}</div>
+              </div>
+            </div>
+            <div class="profile-quick-metrics">
+              <div class="metric-box">
+                <span class="metric-value">5</span>
+                <span class="metric-label">Certifications</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-value">Kotlin</span>
+                <span class="metric-label">Compose &amp; MVVM</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="skills-card m3-card-tonal">
+            <div class="skills-group">
+              <div class="skills-card-title">Core Expertise</div>
+              <div class="skills-chips">
+                {profile.coreSkills.map((skill) => (
+                  <span class="chip">{skill}</span>
+                ))}
+              </div>
+            </div>
+
+            <div class="skills-group">
+              <div class="skills-card-title skills-title-sky">Soft Skills</div>
+              <div class="skills-chips">
+                {profile.softSkills.map((skill) => (
+                  <span class="chip chip-sky">{skill}</span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. About Me -->
+  <section id="about" class="section" aria-labelledby="about-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">About Me</span>
+        <h2 id="about-heading" class="section-title">
+          Learn, adapt, and deliver products built around real people.
+        </h2>
+      </div>
+
+      <div class="about-bento">
+        <div class="about-story m3-card">
+          {profile.aboutParagraphs.map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
+        </div>
+
+        <div class="about-pillars">
+          {profile.aboutPillars.map((pillar) => (
+            <div class="pillar-card m3-card-tonal">
+              <span class="pillar-label">{pillar.label}</span>
+              <h3 class="pillar-value">{pillar.value}</h3>
+              <p class="pillar-detail">{pillar.detail}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="projects-strip">
+        <div class="projects-strip-header">
+          <h3 class="projects-strip-title">Selected Android Projects</h3>
+          <a
+            href={profile.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="projects-more-link"
+          >
+            View GitHub →
+          </a>
+        </div>
+        <div class="projects-grid">
+          {profile.featuredProjects.map((project) => (
+            <article class="project-card m3-card">
+              <div class="project-top">
+                <div>
+                  <h4 class="project-name">{project.name}</h4>
+                  <p class="project-sub">{project.subtitle}</p>
+                </div>
+                {project.url && (
+                  <a
+                    href={project.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-icon"
+                    aria-label={`View ${project.name} repository on GitHub`}
+                    title="Open repository"
+                  >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M7 17 17 7M7 7h10v10" />
+                    </svg>
+                  </a>
+                )}
+              </div>
+              <p class="project-desc">{project.description}</p>
+              <div class="project-stack">
+                {project.stack.map((tech) => (
+                  <span class="chip chip-sky">{tech}</span>
+                ))}
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. My Certifications (Image on Right) -->
+  <CertificationShowcase certifications={profile.certifications} />
+
+  <!-- 4. Work Experience (Courier Management Tracker) -->
+  <section id="experience" class="section" aria-labelledby="experience-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Career Tracker</span>
+        <h2 id="experience-heading" class="section-title">Work Experience</h2>
+        <p class="section-subtitle">
+          A milestone-by-milestone view of how I combine product operations, UI/UX design, and software execution.
+        </p>
+      </div>
+      <TrackerTimeline
+        routeTitle="Work Experience Route"
+        routeBadge="Active · Open to Android Roles"
+        stops={profile.workExperience}
+      />
+    </div>
+  </section>
+
+  <!-- 5. Education Milestone (Courier Tracker) -->
+  <section id="education" class="section" aria-labelledby="education-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Academic Tracker</span>
+        <h2 id="education-heading" class="section-title">Education Milestones</h2>
+        <p class="section-subtitle">
+          From vocational software engineering to Information Systems and graduate Management studies.
+        </p>
+      </div>
+      <TrackerTimeline
+        routeTitle="Education Route"
+        routeBadge="In Progress · Master of Management"
+        stops={profile.educationMilestones}
+      />
+    </div>
+  </section>
+
+  <!-- 6. Form to Discuss More + LinkedIn -->
+  <ContactSection />
+
+  <ImageLightbox />
+</BaseLayout>
+
+<style>
+  .hero-section {
+    padding-top: clamp(1.25rem, 0.8rem + 1.8vw, 2.5rem);
+    padding-bottom: clamp(1.5rem, 1rem + 1.5vw, 2.5rem);
+  }
+
+  .hero-bento {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+    gap: clamp(1rem, 0.75rem + 1vw, 1.5rem);
+    align-items: stretch;
+  }
+
+  .hero-main {
+    padding: clamp(1.6rem, 1.1rem + 2.4vw, 3rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1.05rem;
+  }
+
+  .availability-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: fit-content;
+    padding: 0.4rem 0.95rem;
+    border-radius: var(--md-radius-full);
+    background: var(--md-tertiary-container);
+    color: var(--md-on-tertiary-container);
+    border: 1px solid var(--md-tertiary-border);
+    font-size: var(--text-xs);
+    font-weight: 750;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  .availability-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: var(--md-radius-full);
+    background: var(--md-tertiary);
+  }
+
+  .hero-greeting {
+    margin: 0.2rem 0 0;
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--md-on-surface-variant);
+  }
+
+  .hero-title {
+    margin: 0;
+    font-size: var(--text-display);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    color: var(--md-on-surface);
+  }
+
+  .hero-highlight {
+    color: var(--md-primary);
+    background: linear-gradient(
+      to top,
+      var(--md-primary-container) 28%,
+      transparent 28%
+    );
+    padding-inline: 0.12em;
+    border-radius: 6px;
+  }
+
+  .hero-subcopy {
+    margin: 0;
+    max-width: 56ch;
+    color: var(--md-on-surface-variant);
+    font-size: clamp(0.98rem, 0.94rem + 0.25vw, 1.08rem);
+    line-height: 1.62;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.4rem;
+  }
+
+  .hero-side {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1rem, 0.75rem + 1vw, 1.5rem);
+  }
+
+  .profile-card {
+    padding: 1.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .profile-card-top {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .hero-avatar {
+    width: 84px;
+    height: 84px;
+    border-radius: var(--md-radius-md);
+    object-fit: cover;
+    border: 1px solid var(--md-outline-variant);
+    flex-shrink: 0;
+  }
+
+  .profile-card-name {
+    font-weight: 750;
+    font-size: 1.05rem;
+    color: var(--md-on-surface);
+    line-height: 1.25;
+  }
+
+  .profile-card-role {
+    font-size: var(--text-sm);
+    font-weight: 650;
+    color: var(--md-primary);
+    margin-top: 0.15rem;
+  }
+
+  .profile-card-loc {
+    font-size: var(--text-xs);
+    color: var(--md-on-surface-variant);
+    margin-top: 0.2rem;
+  }
+
+  .profile-quick-metrics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+
+  .metric-box {
+    padding: 0.85rem 1rem;
+    border-radius: var(--md-radius-md);
+    background: var(--md-surface-container);
+    border: 1px solid var(--md-outline-variant);
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .metric-value {
+    font-weight: 800;
+    font-size: 1.15rem;
+    color: var(--md-primary);
+    line-height: 1.2;
+  }
+
+  .metric-label {
+    font-size: var(--text-xs);
+    color: var(--md-on-surface-variant);
+    font-weight: 600;
+  }
+
+  .skills-card {
+    padding: 1.35rem 1.4rem;
+    flex: 1;
+    border: 1px solid var(--md-outline-variant);
+    display: flex;
+    flex-direction: column;
+    gap: 1.05rem;
+  }
+
+  .skills-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .skills-card-title {
+    font-size: var(--text-xs);
+    font-weight: 750;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--md-on-surface-variant);
+  }
+
+  .skills-title-sky {
+    color: var(--md-tertiary);
+  }
+
+  .skills-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .skills-chips .chip {
+    min-height: 30px;
+    padding: 0.25rem 0.72rem;
+    font-size: 0.8rem;
+  }
+
+  /* About Bento */
+  .about-bento {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 1.25rem;
+  }
+
+  .about-story {
+    padding: clamp(1.4rem, 1rem + 1.5vw, 2.25rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    justify-content: center;
+  }
+
+  .about-story p {
+    margin: 0;
+    color: var(--md-on-surface-variant);
+    line-height: 1.68;
+    font-size: clamp(0.98rem, 0.94rem + 0.2vw, 1.06rem);
+  }
+
+  .about-pillars {
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  .pillar-card {
+    padding: 1.15rem 1.3rem;
+    border: 1px solid var(--md-outline-variant);
+  }
+
+  .pillar-label {
+    font-size: var(--text-xs);
+    font-weight: 750;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--md-tertiary);
+  }
+
+  .pillar-value {
+    margin: 0.25rem 0 0.35rem;
+    font-size: 1.08rem;
+    font-weight: 750;
+    color: var(--md-on-surface);
+  }
+
+  .pillar-detail {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--md-on-surface-variant);
+    line-height: 1.5;
+  }
+
+  /* Selected Projects inside About */
+  .projects-strip {
+    margin-top: 2rem;
+  }
+
+  .projects-strip-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .projects-strip-title {
+    margin: 0;
+    font-size: var(--text-h3);
+    font-weight: 750;
+  }
+
+  .projects-more-link {
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--md-primary);
+  }
+
+  .projects-more-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.1rem;
+  }
+
+  .project-card {
+    padding: 1.3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .project-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--md-shadow-md);
+  }
+
+  .project-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .project-name {
+    margin: 0;
+    font-size: 1.08rem;
+    font-weight: 750;
+    color: var(--md-on-surface);
+  }
+
+  .project-sub {
+    margin: 0.2rem 0 0;
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: var(--md-primary);
+  }
+
+  .project-desc {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--md-on-surface-variant);
+    line-height: 1.55;
+    flex: 1;
+  }
+
+  .project-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.25rem;
+  }
+
+  .project-stack .chip {
+    min-height: 28px;
+    padding: 0.2rem 0.65rem;
+    font-size: 0.75rem;
+  }
+
+  @media (max-width: 960px) {
+    .hero-bento,
+    .about-bento {
+      grid-template-columns: 1fr;
+    }
+
+    .projects-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .projects-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .hero-avatar {
+      width: 68px;
+      height: 68px;
+    }
+  }
+</style>

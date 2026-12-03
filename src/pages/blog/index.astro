@@ -1,0 +1,287 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  estimateReadingTime,
+  formatPostDate,
+  slugifyCategory,
+} from '../../utils/blog';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+const categoryMap = new Map<string, { name: string; slug: string; count: number }>();
+for (const post of posts) {
+  const slug = slugifyCategory(post.data.category);
+  const existing = categoryMap.get(slug);
+  if (existing) {
+    existing.count += 1;
+  } else {
+    categoryMap.set(slug, { name: post.data.category, slug, count: 1 });
+  }
+}
+const categories = Array.from(categoryMap.values());
+---
+
+<BaseLayout
+  title="Blog — Akmal Rafi Nursya'bani"
+  description="Articles and notes on Kotlin, Jetpack Compose, Material 3, Android architecture, and product design."
+  currentPath="/blog"
+>
+  <section class="blog-hero">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Writing &amp; Notes</span>
+        <h1 class="blog-title">Blog</h1>
+        <p class="section-subtitle">
+          Notes on Android development with Kotlin &amp; Jetpack Compose, architecture decisions, and building accessible products.
+        </p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="Filter articles by category">
+        <button
+          type="button"
+          class="chip chip-interactive"
+          data-filter-category="all"
+          aria-pressed="true"
+        >
+          All ({posts.length})
+        </button>
+        {categories.map((cat) => (
+          <button
+            type="button"
+            class="chip chip-interactive"
+            data-filter-category={cat.slug}
+            aria-pressed="false"
+          >
+            {cat.name} ({cat.count})
+          </button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="blog-grid-section" aria-label="Blog articles">
+    <div class="container">
+      <div class="posts-grid" id="posts-grid">
+        {posts.map((post) => {
+          const catSlug = slugifyCategory(post.data.category);
+          return (
+            <article class="post-card m3-card" data-category={catSlug}>
+              <a href={`/blog/${post.id}`} class="post-thumb-link">
+                <img
+                  src={post.data.heroImage}
+                  alt={post.data.heroImageAlt}
+                  class="post-thumb"
+                  loading="lazy"
+                />
+              </a>
+
+              <div class="post-body">
+                <div class="post-meta">
+                  <a href={`/blog/category/${catSlug}`} class="chip chip-tonal post-cat-chip">
+                    {post.data.category}
+                  </a>
+                  <time datetime={post.data.pubDate.toISOString()} class="post-date">
+                    {formatPostDate(post.data.pubDate)}
+                  </time>
+                </div>
+
+                <h2 class="post-heading">
+                  <a href={`/blog/${post.id}`}>{post.data.title}</a>
+                </h2>
+
+                <p class="post-desc">{post.data.description}</p>
+
+                <div class="post-footer">
+                  <span class="post-readtime">{estimateReadingTime(post.body)}</span>
+                  <a href={`/blog/${post.id}`} class="post-read-link">
+                    Read article →
+                  </a>
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
+      <p id="empty-filter-msg" class="empty-msg" hidden>
+        No articles found in this category yet.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .blog-hero {
+    padding-top: clamp(1.5rem, 1rem + 2vw, 2.75rem);
+    padding-bottom: 1.5rem;
+  }
+
+  .blog-title {
+    margin: 0;
+    font-size: var(--text-display);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+
+  .blog-grid-section {
+    padding-bottom: 1rem;
+  }
+
+  .posts-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .post-card {
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .post-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--md-shadow-md);
+  }
+
+  .post-thumb-link {
+    display: block;
+    overflow: hidden;
+    border-bottom: 1px solid var(--md-outline-variant);
+    background: var(--md-surface-container);
+  }
+
+  .post-thumb {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    transition: transform var(--duration-med) var(--ease-standard);
+  }
+
+  .post-card:hover .post-thumb {
+    transform: scale(1.025);
+  }
+
+  .post-body {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    flex: 1;
+  }
+
+  .post-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .post-cat-chip {
+    min-height: 28px;
+    padding: 0.2rem 0.7rem;
+    font-size: var(--text-xs);
+  }
+
+  .post-cat-chip:hover {
+    background: var(--md-primary-container);
+    color: var(--md-on-primary-container);
+  }
+
+  .post-date {
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: var(--md-on-surface-variant);
+  }
+
+  .post-heading {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 750;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+  }
+
+  .post-heading a:hover {
+    color: var(--md-primary);
+  }
+
+  .post-desc {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--md-on-surface-variant);
+    line-height: 1.55;
+    flex: 1;
+  }
+
+  .post-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 0.75rem;
+    margin-top: 0.25rem;
+    border-top: 1px solid var(--md-outline-variant);
+    font-size: var(--text-xs);
+  }
+
+  .post-readtime {
+    color: var(--md-on-surface-variant);
+    font-weight: 600;
+  }
+
+  .post-read-link {
+    font-weight: 700;
+    color: var(--md-primary);
+  }
+
+  .empty-msg {
+    margin-top: 2rem;
+    color: var(--md-on-surface-variant);
+    text-align: center;
+  }
+
+  @media (max-width: 960px) {
+    .posts-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .posts-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  const filterButtons = document.querySelectorAll<HTMLButtonElement>('[data-filter-category]');
+  const cards = document.querySelectorAll<HTMLElement>('.post-card');
+  const emptyMsg = document.getElementById('empty-filter-msg');
+
+  filterButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const selected = btn.dataset.filterCategory || 'all';
+      filterButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+
+      let visibleCount = 0;
+      cards.forEach((card) => {
+        const match = selected === 'all' || card.dataset.category === selected;
+        card.hidden = !match;
+        if (match) visibleCount += 1;
+      });
+
+      if (emptyMsg) emptyMsg.hidden = visibleCount > 0;
+    });
+  });
+</script>
