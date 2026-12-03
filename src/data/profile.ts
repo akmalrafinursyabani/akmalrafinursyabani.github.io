@@ -42,7 +42,7 @@ export const profile = {
   heroHeadlineHighlight: 'Android experiences',
   heroHeadlineSuffix: 'with Kotlin & Compose.',
   heroSubcopy:
-    'Certified mobile developer with a learn-then-adapt mindset. I translate real user requirements into clean, accessible Kotlin & Jetpack Compose apps that answer client and customer needs.',
+    'Certified Android Developer from Indonesia with a learn-then-adapt mindset. I translate real user requirements into clean, accessible Kotlin & Jetpack Compose apps that answer customer needs and meet business objectives.',
   metaDescription:
     "Akmal Rafi Nursya'bani — Android Developer specializing in Kotlin, Jetpack Compose, Material 3, and MVVM architecture.",
   location: 'Cibinong, West Java, Indonesia',
