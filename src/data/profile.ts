@@ -120,7 +120,7 @@ export const profile = {
       validUntil: 'Nov 2029',
       credentialId: 'L4PQWEYQ7PO1',
       verifyUrl: 'https://www.dicoding.com/certificates/L4PQWEYQ7PO1',
-      image: '/images/certifications/android-expert.svg',
+      image: '/images/certifications/dicoding-android-expert.png',
       imageAlt: 'Certificate preview for Menjadi Android Developer Expert by Dicoding Indonesia',
       summary:
         'Advanced Android engineering covering Clean Architecture, Reactive Programming, Dependency Injection, Modularization, Security, and CI/CD.',
@@ -133,7 +133,7 @@ export const profile = {
       validUntil: 'Oct 2029',
       credentialId: '6RPNOYO24X2M',
       verifyUrl: 'https://www.dicoding.com/certificates/6RPNOYO24X2M',
-      image: '/images/certifications/android-intermediate.svg',
+      image: '/images/certifications/dicoding-android-inter.png',
       imageAlt: 'Certificate preview for Belajar Pengembangan Android Intermediate by Dicoding Indonesia',
       summary:
         'Advanced UI animations, localization, media & camera handling, geofencing/location services, Paging 3, and automated testing.',
@@ -146,7 +146,7 @@ export const profile = {
       validUntil: 'Oct 2029',
       credentialId: '72ZDMVGRQZYW',
       verifyUrl: 'https://www.dicoding.com/certificates/72ZDMVGRQZYW',
-      image: '/images/certifications/android-fundamental.svg',
+      image: '/images/certifications/dicoding-android-fundamental.png',
       imageAlt: 'Certificate preview for Belajar Fundamental Aplikasi Android by Dicoding Indonesia',
       summary:
         'Core Android architecture components, Retrofit networking, Room local persistence, background scheduling, and unit/UI testing.',
@@ -159,7 +159,7 @@ export const profile = {
       validUntil: 'Oct 2029',
       credentialId: 'NVP7WQ4QRZR0',
       verifyUrl: 'https://www.dicoding.com/certificates/NVP7WQ4QRZR0',
-      image: '/images/certifications/solid-principles.svg',
+      image: '/images/certifications/dicoding-solid.png',
       imageAlt: 'Certificate preview for Belajar Prinsip Pemrograman SOLID by Dicoding Indonesia',
       summary:
         'Object-oriented design mastery applying Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation, and Dependency Inversion.',
@@ -172,7 +172,7 @@ export const profile = {
       validUntil: 'Nov 2029',
       credentialId: 'JMZVLVQNQXN9',
       verifyUrl: 'https://www.dicoding.com/certificates/JMZVLVQNQXN9',
-      image: '/images/certifications/devops-basics.svg',
+      image: '/images/certifications/dicoding-devops-basic.png',
       imageAlt: 'Certificate preview for Belajar Dasar-Dasar DevOps by Dicoding Indonesia',
       summary:
         'DevOps culture, CALMS principles, CI/CD delivery pipelines, automation practices, and reliable software lifecycle workflows.',

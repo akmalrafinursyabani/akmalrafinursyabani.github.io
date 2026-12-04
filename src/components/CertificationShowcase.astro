@@ -372,10 +372,18 @@ const initial = certifications[0];
     width: 100%;
     aspect-ratio: 10 / 7;
     object-fit: cover;
-    transition: transform var(--duration-med) var(--ease-standard);
+    opacity: 1;
+    transition:
+      transform var(--duration-med) var(--ease-standard),
+      opacity 220ms var(--ease-standard);
   }
 
-  .cert-image-btn:hover img {
+  .cert-image-btn img.is-fading {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+
+  .cert-image-btn:hover img:not(.is-fading) {
     transform: scale(1.02);
   }
 
@@ -400,6 +408,12 @@ const initial = certifications[0];
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
+    opacity: 1;
+    transition: opacity 220ms var(--ease-standard);
+  }
+
+  .cert-preview-body.is-fading {
+    opacity: 0;
   }
 
   .cert-preview-meta {
@@ -499,6 +513,12 @@ const initial = certifications[0];
 
     .cert-mobile-panel-inner {
       overflow: hidden;
+      opacity: 0;
+      transition: opacity 280ms var(--ease-decelerate);
+    }
+
+    .cert-entry.active .cert-mobile-panel-inner {
+      opacity: 1;
     }
 
     .cert-mobile-image-btn {
@@ -542,15 +562,14 @@ const initial = certifications[0];
   window.addEventListener('resize', updateScrollFade);
   updateScrollFade();
 
-  function updateDesktopPreview(tab: HTMLButtonElement) {
+  const previewBody = document.querySelector<HTMLElement>('.cert-preview-body');
+  let switchToken = 0;
+
+  function applyDesktopContent(tab: HTMLButtonElement) {
     const certImage = tab.dataset.certImage || '';
     const certAlt = tab.dataset.certAlt || '';
     const certTitle = tab.dataset.certTitle || '';
 
-    if (img) {
-      img.src = certImage;
-      img.alt = certAlt;
-    }
     if (trigger) {
       trigger.setAttribute('data-lightbox-src', certImage);
       trigger.setAttribute('data-lightbox-alt', certAlt);
@@ -562,6 +581,55 @@ const initial = certifications[0];
     if (summary) summary.textContent = tab.dataset.certSummary || '';
     if (idEl) idEl.textContent = tab.dataset.certId || '';
     if (link) link.href = tab.dataset.certUrl || '#';
+
+    return { certImage, certAlt };
+  }
+
+  function updateDesktopPreview(tab: HTMLButtonElement) {
+    const token = ++switchToken;
+    const targetSrc = tab.dataset.certImage || '';
+
+    // Skip fade if already showing this exact image
+    if (img && img.getAttribute('src') === targetSrc) {
+      applyDesktopContent(tab);
+      return;
+    }
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!img || prefersReducedMotion) {
+      const { certImage, certAlt } = applyDesktopContent(tab);
+      if (img) {
+        img.src = certImage;
+        img.alt = certAlt;
+      }
+      return;
+    }
+
+    // 1. Fade out current certificate image & details
+    img.classList.add('is-fading');
+    previewBody?.classList.add('is-fading');
+
+    window.setTimeout(() => {
+      if (token !== switchToken) return;
+      const { certImage, certAlt } = applyDesktopContent(tab);
+
+      const reveal = () => {
+        if (token !== switchToken) return;
+        requestAnimationFrame(() => {
+          img.classList.remove('is-fading');
+          previewBody?.classList.remove('is-fading');
+        });
+      };
+
+      img.onload = reveal;
+      img.onerror = reveal;
+      img.src = certImage;
+      img.alt = certAlt;
+
+      if (img.complete) {
+        reveal();
+      }
+    }, 180);
   }
 
   function selectCert(tab: HTMLButtonElement, allowToggleCollapse = false) {
