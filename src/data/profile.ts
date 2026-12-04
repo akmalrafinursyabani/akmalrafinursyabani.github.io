@@ -225,7 +225,7 @@ export const profile = {
     },
     {
       id: 'unand',
-      title: 'Bachelor of Technology, Information Systems',
+      title: 'Bachelor of Computer Science, Information Systems',
       organization: 'Universitas Andalas',
       location: 'Padang, West Sumatra, Indonesia',
       period: 'August 2020 – July 2025',

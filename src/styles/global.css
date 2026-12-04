@@ -186,57 +186,57 @@ footer {
 .ambient-orb {
   position: absolute;
   border-radius: 9999px;
-  filter: blur(90px);
+  filter: blur(100px);
   will-change: transform;
 }
 
 .ambient-orb-1 {
-  top: -14%;
-  right: -8%;
+  top: -12%;
+  right: -6%;
   width: clamp(340px, 46vw, 680px);
   height: clamp(340px, 46vw, 680px);
   background: radial-gradient(
     circle,
-    rgba(50, 91, 60, 0.52) 0%,
-    rgba(50, 91, 60, 0.18) 48%,
+    rgba(50, 91, 60, 0.28) 0%,
+    rgba(50, 91, 60, 0.1) 48%,
     transparent 74%
   );
-  animation: ambientDriftA 22s ease-in-out infinite alternate;
+  animation: ambientWiggleA 18s ease-in-out infinite;
 }
 
 .ambient-orb-2 {
-  top: 26%;
-  left: -12%;
+  top: 28%;
+  left: -10%;
   width: clamp(300px, 40vw, 580px);
   height: clamp(300px, 40vw, 580px);
   background: radial-gradient(
     circle,
-    rgba(28, 75, 84, 0.34) 0%,
-    rgba(50, 91, 60, 0.16) 52%,
+    rgba(28, 75, 84, 0.2) 0%,
+    rgba(50, 91, 60, 0.09) 52%,
     transparent 74%
   );
-  animation: ambientDriftB 26s ease-in-out infinite alternate;
+  animation: ambientWiggleB 22s ease-in-out infinite;
 }
 
 .ambient-orb-3 {
-  bottom: -16%;
-  right: 14%;
+  bottom: -14%;
+  right: 16%;
   width: clamp(280px, 38vw, 560px);
   height: clamp(280px, 38vw, 560px);
   background: radial-gradient(
     circle,
-    rgba(159, 217, 172, 0.14) 0%,
-    rgba(50, 91, 60, 0.22) 45%,
+    rgba(159, 217, 172, 0.08) 0%,
+    rgba(50, 91, 60, 0.13) 45%,
     transparent 74%
   );
-  animation: ambientDriftC 24s ease-in-out infinite alternate;
+  animation: ambientWiggleC 20s ease-in-out infinite;
 }
 
 [data-theme='light'] .ambient-orb-1 {
   background: radial-gradient(
     circle,
-    rgba(50, 91, 60, 0.16) 0%,
-    rgba(50, 91, 60, 0.06) 50%,
+    rgba(50, 91, 60, 0.1) 0%,
+    rgba(50, 91, 60, 0.035) 50%,
     transparent 74%
   );
 }
@@ -244,8 +244,8 @@ footer {
 [data-theme='light'] .ambient-orb-2 {
   background: radial-gradient(
     circle,
-    rgba(28, 75, 84, 0.12) 0%,
-    rgba(50, 91, 60, 0.05) 50%,
+    rgba(28, 75, 84, 0.08) 0%,
+    rgba(50, 91, 60, 0.03) 50%,
     transparent 74%
   );
 }
@@ -253,35 +253,62 @@ footer {
 [data-theme='light'] .ambient-orb-3 {
   background: radial-gradient(
     circle,
-    rgba(50, 91, 60, 0.12) 0%,
+    rgba(50, 91, 60, 0.075) 0%,
     transparent 72%
   );
 }
 
-@keyframes ambientDriftA {
+@keyframes ambientWiggleA {
   0% {
     transform: translate3d(0, 0, 0) scale(1);
   }
+  25% {
+    transform: translate3d(-9vw, 6vh, 0) scale(1.06);
+  }
+  50% {
+    transform: translate3d(-4vw, 13vh, 0) scale(0.96);
+  }
+  75% {
+    transform: translate3d(5vw, 5vh, 0) scale(1.05);
+  }
   100% {
-    transform: translate3d(-4%, 6%, 0) scale(1.08);
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 
-@keyframes ambientDriftB {
+@keyframes ambientWiggleB {
   0% {
     transform: translate3d(0, 0, 0) scale(1);
   }
+  25% {
+    transform: translate3d(8vw, -7vh, 0) scale(1.07);
+  }
+  50% {
+    transform: translate3d(13vw, 4vh, 0) scale(0.95);
+  }
+  75% {
+    transform: translate3d(4vw, 9vh, 0) scale(1.04);
+  }
   100% {
-    transform: translate3d(5%, -5%, 0) scale(1.06);
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 
-@keyframes ambientDriftC {
+@keyframes ambientWiggleC {
   0% {
     transform: translate3d(0, 0, 0) scale(1);
   }
+  25% {
+    transform: translate3d(-7vw, -8vh, 0) scale(0.96);
+  }
+  50% {
+    transform: translate3d(6vw, -12vh, 0) scale(1.08);
+  }
+  75% {
+    transform: translate3d(9vw, -3vh, 0) scale(0.98);
+  }
   100% {
-    transform: translate3d(-3%, -6%, 0) scale(1.07);
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 
