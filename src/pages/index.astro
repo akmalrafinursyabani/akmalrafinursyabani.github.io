@@ -19,20 +19,22 @@ import { profile } from '../data/profile';
 
         <p class="hero-greeting">{profile.greeting}</p>
 
-        <h1 id="hero-heading" class="hero-title">
-          {profile.heroHeadlinePrefix}
-          <span class="hero-highlight">{profile.heroHeadlineHighlight}</span>
-          {profile.heroHeadlineSuffix}
+        <h1
+          id="hero-heading"
+          class="hero-title"
+          aria-label={`${profile.heroHeadlinePrefix} ${profile.heroHeadlineHighlight} ${profile.heroHeadlineSuffix}`}
+          data-prefix={profile.heroHeadlinePrefix}
+          data-highlight={profile.heroHeadlineHighlight}
+          data-suffix={profile.heroHeadlineSuffix}
+        >
+          <span id="typed-prefix">{profile.heroHeadlinePrefix}</span><span id="typed-space-1"> </span><span id="typed-highlight" class="hero-highlight">{profile.heroHeadlineHighlight}</span><span id="typed-space-2"> </span><span id="typed-suffix">{profile.heroHeadlineSuffix}</span><span id="typed-caret" class="typed-caret" aria-hidden="true"></span>
         </h1>
 
         <p class="hero-subcopy">{profile.heroSubcopy}</p>
 
         <div class="hero-actions">
-          <a href="#profile" class="btn btn-primary">
-            About Me
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 5v14M5 12l7 7 7-7" />
-            </svg>
+          <a href="#profile" id="shake-hand-cta" class="btn btn-primary">
+            Shake hand? <span aria-hidden="true">🤝</span>
           </a>
           {/* Blog route temporarily disabled while Coming Soon:
           <a href="/blog" class="btn btn-tonal">Read My Blog</a>
@@ -60,7 +62,7 @@ import { profile } from '../data/profile';
 
       <div class="profile-unified m3-card">
         <div class="profile-photo-col">
-          <div class="profile-photo-frame">
+          <div id="profile-photo-frame" class="profile-photo-frame">
             <img
               src={profile.avatar}
               alt={`Portrait of ${profile.fullName}`}
@@ -207,7 +209,7 @@ import { profile } from '../data/profile';
       </div>
       <TrackerTimeline
         routeTitle="Work Experience Route"
-        routeBadge="Present"
+        routeBadge="Active on Ray Juice"
         stops={profile.workExperience}
       />
     </div>
@@ -244,12 +246,33 @@ import { profile } from '../data/profile';
   }
 
   .hero-main {
+    position: relative;
+    overflow: hidden;
     width: 100%;
     padding: clamp(2rem, 1.35rem + 3vw, 3.75rem);
     display: flex;
     flex-direction: column;
     justify-content: center;
     gap: 1.1rem;
+    background:
+      radial-gradient(
+        circle at 88% 12%,
+        rgba(50, 91, 60, 0.28) 0%,
+        rgba(28, 75, 84, 0.1) 36%,
+        transparent 64%
+      ),
+      var(--md-surface-container-low);
+  }
+
+  :global([data-theme='light']) .hero-main {
+    background:
+      radial-gradient(
+        circle at 88% 12%,
+        rgba(50, 91, 60, 0.1) 0%,
+        rgba(28, 75, 84, 0.05) 36%,
+        transparent 64%
+      ),
+      var(--md-surface-container-low);
   }
 
   .availability-pill {
@@ -285,7 +308,7 @@ import { profile } from '../data/profile';
     margin: 0;
     font-size: var(--text-display);
     font-weight: 800;
-    line-height: 1.08;
+    line-height: 1.1;
     letter-spacing: -0.035em;
     color: var(--md-on-surface);
   }
@@ -299,6 +322,33 @@ import { profile } from '../data/profile';
     );
     padding-inline: 0.12em;
     border-radius: 6px;
+  }
+
+  .hero-highlight:empty {
+    padding-inline: 0;
+    background: none;
+  }
+
+  .typed-caret {
+    display: inline-block;
+    width: 0.08em;
+    height: 0.92em;
+    margin-left: 0.06em;
+    vertical-align: -0.1em;
+    border-radius: 2px;
+    background: var(--md-primary);
+    animation: caretBlink 0.95s steps(1, end) infinite;
+  }
+
+  @keyframes caretBlink {
+    0%,
+    49% {
+      opacity: 1;
+    }
+    50%,
+    100% {
+      opacity: 0;
+    }
   }
 
   .hero-subcopy {
@@ -367,6 +417,34 @@ import { profile } from '../data/profile';
 
   .profile-photo-frame:hover .profile-portrait {
     transform: scale(1.03);
+  }
+
+  .profile-photo-frame.is-shaking {
+    animation: profileHandshake 780ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+  }
+
+  @keyframes profileHandshake {
+    0% {
+      transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+    }
+    15% {
+      transform: translate3d(-5px, -3px, 0) rotate(-7deg) scale(1.04);
+    }
+    30% {
+      transform: translate3d(6px, 2px, 0) rotate(7deg) scale(1.05);
+    }
+    45% {
+      transform: translate3d(-6px, -2px, 0) rotate(-6deg) scale(1.05);
+    }
+    60% {
+      transform: translate3d(5px, 2px, 0) rotate(5deg) scale(1.03);
+    }
+    75% {
+      transform: translate3d(-3px, -1px, 0) rotate(-3deg) scale(1.01);
+    }
+    100% {
+      transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+    }
   }
 
   .profile-details-col {
@@ -666,3 +744,91 @@ import { profile } from '../data/profile';
     }
   }
 </style>
+
+<script>
+  const heading = document.getElementById('hero-heading');
+  const prefixEl = document.getElementById('typed-prefix');
+  const space1El = document.getElementById('typed-space-1');
+  const highlightEl = document.getElementById('typed-highlight');
+  const space2El = document.getElementById('typed-space-2');
+  const suffixEl = document.getElementById('typed-suffix');
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (
+    heading &&
+    prefixEl &&
+    space1El &&
+    highlightEl &&
+    space2El &&
+    suffixEl &&
+    !prefersReducedMotion
+  ) {
+    const prefix = heading.dataset.prefix || '';
+    const highlight = heading.dataset.highlight || '';
+    const suffix = heading.dataset.suffix || '';
+
+    const segments = [
+      { el: prefixEl, text: prefix },
+      { el: space1El, text: ' ' },
+      { el: highlightEl, text: highlight },
+      { el: space2El, text: ' ' },
+      { el: suffixEl, text: suffix },
+    ];
+
+    // Lock current height before clearing so the page below never jumps while typing
+    const lockedHeight = heading.getBoundingClientRect().height;
+    if (lockedHeight > 0) {
+      heading.style.minHeight = `${Math.ceil(lockedHeight)}px`;
+    }
+
+    segments.forEach((seg) => {
+      seg.el.textContent = '';
+    });
+
+    let segIndex = 0;
+    let charIndex = 0;
+
+    function typeNext() {
+      if (segIndex >= segments.length) {
+        heading.style.minHeight = '';
+        return;
+      }
+      const current = segments[segIndex];
+      charIndex += 1;
+      current.el.textContent = current.text.slice(0, charIndex);
+
+      if (charIndex >= current.text.length) {
+        segIndex += 1;
+        charIndex = 0;
+        const pause = segIndex === 2 ? 120 : 38;
+        window.setTimeout(typeNext, pause);
+      } else {
+        window.setTimeout(typeNext, 42);
+      }
+    }
+
+    window.setTimeout(typeNext, 260);
+  }
+
+  // Trigger friendly handshake animation on profile photo ONLY when Hero CTA is clicked
+  const shakeHandCta = document.getElementById('shake-hand-cta');
+  const profilePhotoFrame = document.getElementById('profile-photo-frame');
+  let shakeTimer: number | undefined;
+
+  shakeHandCta?.addEventListener('click', () => {
+    if (!profilePhotoFrame || prefersReducedMotion) return;
+    window.clearTimeout(shakeTimer);
+    profilePhotoFrame.classList.remove('is-shaking');
+
+    // Wait briefly so the shake plays right as the smooth scroll lands on #profile
+    shakeTimer = window.setTimeout(() => {
+      void profilePhotoFrame.offsetWidth;
+      profilePhotoFrame.classList.add('is-shaking');
+    }, 360);
+  });
+
+  profilePhotoFrame?.addEventListener('animationend', () => {
+    profilePhotoFrame.classList.remove('is-shaking');
+  });
+</script>
