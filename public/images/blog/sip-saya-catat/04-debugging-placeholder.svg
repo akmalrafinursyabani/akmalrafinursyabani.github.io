@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" fill="none">
+  <rect width="1280" height="720" fill="#1B211E"/>
+  <rect x="64" y="64" width="1152" height="592" rx="30" fill="#232926" stroke="#3B453F" stroke-width="2" stroke-dasharray="12 10"/>
+  <rect x="112" y="112" width="292" height="38" rx="19" fill="#325B3C"/>
+  <text x="258" y="136" text-anchor="middle" fill="#EFF8F1" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="14" font-weight="700">IMAGE 4 · REAL-DEVICE DEBUGGING</text>
+  <text x="640" y="300" text-anchor="middle" fill="#EEF3EF" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="36" font-weight="800">[Image 4 Here — BUG-001 &amp; BUG-002 Fix]</text>
+  <text x="640" y="352" text-anchor="middle" fill="#BCC8BF" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="20">Suggested visual: Real-device Logcat / Moshi null serialization &amp; ChronoUnit.MILLIS diff</text>
+  <rect x="340" y="418" width="600" height="52" rx="26" fill="#1C4B54"/>
+  <text x="640" y="450" text-anchor="middle" fill="#E6F5F8" font-family="monospace" font-size="16">public/images/blog/sip-saya-catat/04-real-bugs.png</text>
+</svg>

@@ -36,17 +36,7 @@ import { profile } from '../data/profile';
           <a href="#profile" id="shake-hand-cta" class="btn btn-primary">
             Shake hand? <span aria-hidden="true">🤝</span>
           </a>
-          {/* Blog route temporarily disabled while Coming Soon:
           <a href="/blog" class="btn btn-tonal">Read My Blog</a>
-          */}
-          <button
-            type="button"
-            class="btn btn-tonal btn-soon"
-            aria-disabled="true"
-            data-coming-soon="Coming Soon!"
-          >
-            Read My Blog
-          </button>
         </div>
       </div>
     </div>
@@ -161,31 +151,66 @@ import { profile } from '../data/profile';
         <div class="projects-grid">
           {profile.featuredProjects.map((project) => (
             <article class="project-card m3-card">
-              <div class="project-top">
-                <div>
-                  <h4 class="project-name">{project.name}</h4>
-                  <p class="project-sub">{project.subtitle}</p>
-                </div>
-                {project.url && (
-                  <a
-                    href={project.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="btn-icon"
-                    aria-label={`View ${project.name} repository on GitHub`}
-                    title="Open repository"
-                  >
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M7 17 17 7M7 7h10v10" />
-                    </svg>
+              <div class="project-cover-wrap">
+                {project.articleUrl ? (
+                  <a href={project.articleUrl} class="project-cover-link" aria-label={`Read article about ${project.name}`}>
+                    <img
+                      src={project.coverImage}
+                      alt={project.coverImageAlt}
+                      class="project-cover"
+                      loading="lazy"
+                    />
                   </a>
+                ) : (
+                  <img
+                    src={project.coverImage}
+                    alt={project.coverImageAlt}
+                    class="project-cover"
+                    loading="lazy"
+                  />
                 )}
               </div>
-              <p class="project-desc">{project.description}</p>
-              <div class="project-stack">
-                {project.stack.map((tech) => (
-                  <span class="chip chip-sky">{tech}</span>
-                ))}
+
+              <div class="project-body">
+                <div class="project-top">
+                  <div>
+                    <h4 class="project-name">{project.name}</h4>
+                    <p class="project-sub">{project.subtitle}</p>
+                  </div>
+                  {project.url && (
+                    <a
+                      href={project.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="btn-icon"
+                      aria-label={`View ${project.name} repository on GitHub`}
+                      title="Open repository"
+                    >
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M7 17 17 7M7 7h10v10" />
+                      </svg>
+                    </a>
+                  )}
+                </div>
+
+                <p class="project-desc">{project.description}</p>
+
+                <div class="project-stack">
+                  {project.stack.map((tech) => (
+                    <span class="chip chip-sky">{tech}</span>
+                  ))}
+                </div>
+
+                {project.articleUrl && (
+                  <div class="project-article-row">
+                    <a href={project.articleUrl} class="project-article-link">
+                      <span>Read article</span>
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M7 17 17 7M7 7h10v10" />
+                      </svg>
+                    </a>
+                  </div>
+                )}
               </div>
             </article>
           ))}
@@ -649,20 +674,48 @@ import { profile } from '../data/profile';
 
   .projects-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.1rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
   }
 
   .project-card {
-    padding: 1.3rem;
+    overflow: hidden;
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
   }
 
   .project-card:hover {
     transform: translateY(-2px);
     box-shadow: var(--md-shadow-md);
+  }
+
+  .project-cover-wrap {
+    overflow: hidden;
+    border-bottom: 1px solid var(--md-outline-variant);
+    background: var(--md-surface-container);
+  }
+
+  .project-cover-link {
+    display: block;
+  }
+
+  .project-cover {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    transition: transform var(--duration-med) var(--ease-standard);
+  }
+
+  .project-card:hover .project-cover {
+    transform: scale(1.025);
+  }
+
+  .project-body {
+    padding: 1.3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    flex: 1;
   }
 
   .project-top {
@@ -674,7 +727,7 @@ import { profile } from '../data/profile';
 
   .project-name {
     margin: 0;
-    font-size: 1.08rem;
+    font-size: 1.12rem;
     font-weight: 750;
     color: var(--md-on-surface);
   }
@@ -705,6 +758,37 @@ import { profile } from '../data/profile';
     min-height: 28px;
     padding: 0.2rem 0.65rem;
     font-size: 0.75rem;
+  }
+
+  .project-article-row {
+    padding-top: 0.7rem;
+    margin-top: 0.25rem;
+    border-top: 1px solid var(--md-outline-variant);
+  }
+
+  .project-article-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--md-primary);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1.5px;
+    transition: color var(--duration-fast) var(--ease-standard);
+  }
+
+  .project-article-link svg {
+    transition: transform var(--duration-fast) var(--ease-standard);
+  }
+
+  .project-article-link:hover {
+    color: var(--md-primary-hover);
+  }
+
+  .project-article-link:hover svg {
+    transform: translate(2px, -2px);
   }
 
   @media (max-width: 960px) {

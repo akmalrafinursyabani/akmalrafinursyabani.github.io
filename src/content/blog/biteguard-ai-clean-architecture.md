@@ -6,7 +6,7 @@ category: "Android Architecture"
 tags: ["Kotlin", "TensorFlow Lite", "MVVM", "Clean Architecture"]
 heroImage: "/images/blog/biteguard-arch.svg"
 heroImageAlt: "Architecture flow diagram showing CameraX OCR, TensorFlow Lite inference, and Compose UI"
-draft: false
+draft: true
 ---
 
 Building an AI-powered mobile feature is exciting, yet the biggest risk in real-world Android projects is letting camera callbacks, ML inference code, and UI state tangle into one giant `Activity` or `ViewModel`.

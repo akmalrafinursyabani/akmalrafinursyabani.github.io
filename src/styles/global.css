@@ -692,6 +692,63 @@ html.js-reveal .reveal.is-visible {
   font-family: var(--font-mono);
 }
 
+.prose hr {
+  border: 0;
+  height: 1px;
+  background: var(--md-outline-variant);
+  margin-block: 2rem;
+}
+
+.prose img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--md-radius-md);
+  border: 1px solid var(--md-outline-variant);
+  background: var(--md-surface-container);
+  cursor: zoom-in;
+  transition: transform var(--duration-med) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard);
+}
+
+.prose img:hover {
+  transform: scale(1.01);
+  border-color: var(--md-primary);
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  display: block;
+  overflow-x: auto;
+  border-radius: var(--md-radius-md);
+  border: 1px solid var(--md-outline-variant);
+  background: var(--md-surface-container);
+  font-size: 0.92rem;
+}
+
+.prose th,
+.prose td {
+  padding: 0.78rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--md-outline-variant);
+}
+
+.prose th {
+  background: var(--md-surface-container-high);
+  color: var(--md-on-surface);
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.prose tr:last-child td {
+  border-bottom: none;
+}
+
+.prose td {
+  color: var(--md-on-surface-variant);
+}
+
 /* Shiki Dual Theme Integration (Dark is default) */
 :root:not([data-theme='light']) .astro-code,
 :root:not([data-theme='light']) .astro-code span {

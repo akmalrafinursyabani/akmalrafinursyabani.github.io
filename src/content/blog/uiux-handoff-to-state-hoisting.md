@@ -6,7 +6,7 @@ category: "Jetpack Compose"
 tags: ["Jetpack Compose", "UI/UX", "MVVM", "State Hoisting"]
 heroImage: "/images/blog/state-hoisting.svg"
 heroImageAlt: "Unidirectional data flow diagram illustrating UiState flowing down and events bubbling up"
-draft: false
+draft: true
 ---
 
 Working as a UI/UX Designer before and alongside Android development changed how I read Figma files. Designers think in **component states** — default, loading, empty, error, selected — and Jetpack Compose's unidirectional data flow maps to those states almost one-to-one.

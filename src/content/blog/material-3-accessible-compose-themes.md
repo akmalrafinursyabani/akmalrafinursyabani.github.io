@@ -6,7 +6,7 @@ category: "Jetpack Compose"
 tags: ["Material 3", "Accessibility", "Kotlin", "Jetpack Compose"]
 heroImage: "/images/blog/compose-m3.svg"
 heroImageAlt: "Material 3 soft green tonal surface palette and mobile UI layout preview"
-draft: false
+draft: true
 ---
 
 When building Android apps with Jetpack Compose, it is tempting to hardcode hex colors directly inside composables. Early on, that feels fast — until dark mode, accessibility audits, or a brand refresh arrives.

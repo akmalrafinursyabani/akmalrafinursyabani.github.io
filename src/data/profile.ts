@@ -26,9 +26,12 @@ export interface TrackerStop {
 export interface ProjectHighlight {
   name: string;
   subtitle: string;
+  coverImage: string;
+  coverImageAlt: string;
   stack: string[];
   description: string;
   url?: string;
+  articleUrl?: string;
 }
 
 export const profile = {
@@ -89,8 +92,21 @@ export const profile = {
   ],
   featuredProjects: [
     {
+      name: 'Sip Saya Catat',
+      subtitle: 'Local-First Notes App · v0.1.0-mvp',
+      coverImage: '/images/blog/sip-saya-catat/hero-placeholder.svg',
+      coverImageAlt: 'Sip Saya Catat local-first Android notes app preview placeholder',
+      stack: ['Kotlin', 'Jetpack Compose', 'Room', 'Express API', 'QA Automation'],
+      description:
+        'Local-first Android notes app synced with an Express API and React Web client via a shared JSON block contract, backed by 111 automated tests.',
+      url: 'https://github.com/akmalrafinursyabani/sip-saya-catat-docs',
+      articleUrl: '/blog/sip-saya-catat-local-first-notes-app',
+    },
+    {
       name: 'BiteGuard AI',
       subtitle: 'Android Allergen Scanner Application',
+      coverImage: '/images/projects/biteguard-ai.svg',
+      coverImageAlt: 'BiteGuard AI Android allergen scanner placeholder cover',
       stack: ['Kotlin', 'Jetpack Compose', 'TensorFlow Lite', 'OCR'],
       description:
         'Scans product ingredient labels via OCR to detect hidden or scientific-name allergens using on-device model inference and personalised user profiles.',
@@ -99,6 +115,8 @@ export const profile = {
     {
       name: 'e-Presensi Kota Solok',
       subtitle: 'Undergraduate Thesis · Android Attendance App',
+      coverImage: '/images/projects/epresensi-solok.svg',
+      coverImageAlt: 'e-Presensi Kota Solok Android attendance app placeholder cover',
       stack: ['Kotlin', 'Jetpack Compose', 'MVVM', 'Geofencing'],
       description:
         'Location-based Android attendance application using geofencing verification and MVVM architecture for reliable employee check-ins.',
@@ -106,6 +124,8 @@ export const profile = {
     {
       name: 'Dicostory by Arafin',
       subtitle: 'Native Android Story-Sharing App',
+      coverImage: '/images/projects/dicostory.svg',
+      coverImageAlt: 'Dicostory by Arafin Android story-sharing app placeholder cover',
       stack: ['Kotlin', 'Clean Architecture', 'Android SDK'],
       description:
         'Native story-sharing Android app crafted with modern Android development standards and clean architecture practices.',

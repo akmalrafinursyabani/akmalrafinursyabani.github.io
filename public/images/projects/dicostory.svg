@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <rect width="960" height="540" fill="#1C221F"/>
+  <circle cx="800" cy="120" r="180" fill="#325B3C" opacity="0.34"/>
+  <circle cx="170" cy="450" r="180" fill="#1C4B54" opacity="0.3"/>
+  <rect x="48" y="48" width="864" height="444" rx="26" fill="#252B28" stroke="#3B453F" stroke-width="1.5"/>
+  <rect x="84" y="88" width="218" height="34" rx="17" fill="#325B3C"/>
+  <text x="193" y="110" text-anchor="middle" fill="#EFF8F1" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="13" font-weight="700">CLEAN ARCHITECTURE</text>
+  <text x="84" y="210" fill="#EEF3EF" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="44" font-weight="800">Dicostory by Arafin</text>
+  <text x="84" y="256" fill="#9FD9AC" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="24" font-weight="700">Native Android Story-Sharing App</text>
+  <text x="84" y="308" fill="#BCC8BF" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="17">Kotlin · Modern Android Standards · Media &amp; Story Feed</text>
+  <rect x="84" y="378" width="390" height="40" rx="20" fill="#1C4B54"/>
+  <text x="279" y="403" text-anchor="middle" fill="#E6F5F8" font-family="monospace" font-size="13">Placeholder · Replace public/images/projects/dicostory.png</text>
+</svg>

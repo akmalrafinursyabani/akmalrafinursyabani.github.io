@@ -23,12 +23,15 @@ const { Content } = await render(post);
 const categorySlug = slugifyCategory(post.data.category);
 const readTime = estimateReadingTime(post.body);
 const relatedPosts = getRelatedPosts(post, allPosts, 3);
+const isRasterHero = !post.data.heroImage.toLowerCase().endsWith('.svg');
 ---
 
 <BaseLayout
   title={`${post.data.title} — Akmal Rafi Nursya'bani`}
   description={post.data.description}
   currentPath={`/blog/${post.id}`}
+  ogImage={isRasterHero ? post.data.heroImage : undefined}
+  ogImageAlt={isRasterHero ? post.data.heroImageAlt : undefined}
 >
   <article class="article-page">
     <div class="container article-container">
@@ -54,7 +57,7 @@ const relatedPosts = getRelatedPosts(post, allPosts, 3);
               {post.data.category}
             </a>
             {post.data.tags.map((tag) => (
-              <span class="chip">{tag}</span>
+              <span class="chip chip-sky">{tag}</span>
             ))}
           </div>
         </div>
@@ -136,6 +139,26 @@ const relatedPosts = getRelatedPosts(post, allPosts, 3);
 
   <ImageLightbox />
 </BaseLayout>
+
+<script>
+  // Enable click-to-expand lightbox on every inline Markdown image inside .prose
+  document.querySelectorAll<HTMLImageElement>('.prose img').forEach((imgEl) => {
+    const src = imgEl.getAttribute('src');
+    const alt = imgEl.getAttribute('alt') || 'Expanded article image';
+    if (!src) return;
+    imgEl.setAttribute('data-lightbox-src', src);
+    imgEl.setAttribute('data-lightbox-alt', alt);
+    imgEl.setAttribute('tabindex', '0');
+    imgEl.setAttribute('role', 'button');
+    imgEl.setAttribute('aria-label', `Expand image: ${alt}`);
+    imgEl.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        imgEl.click();
+      }
+    });
+  });
+</script>
 
 <style>
   .article-page {
