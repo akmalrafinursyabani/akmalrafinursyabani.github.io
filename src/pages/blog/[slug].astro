@@ -2,9 +2,9 @@
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ImageLightbox from '../../components/ImageLightbox.astro';
+import BlogListContainer from '../../components/BlogListContainer.astro';
 import {
   estimateReadingTime,
-  formatPostDate,
   formatPostDateTime,
   getRelatedPosts,
   slugifyCategory,
@@ -23,6 +23,14 @@ const { Content } = await render(post);
 const categorySlug = slugifyCategory(post.data.category);
 const readTime = estimateReadingTime(post.body);
 const relatedPosts = getRelatedPosts(post, allPosts, 3);
+const bottomPosts =
+  relatedPosts.length > 0
+    ? relatedPosts
+    : allPosts
+        .filter((p) => !p.data.draft)
+        .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+        .slice(0, 3);
+const bottomListTitle = relatedPosts.length > 0 ? 'Related Articles' : 'Related Articles You Might Like!';
 const isRasterHero = !post.data.heroImage.toLowerCase().endsWith('.svg');
 ---
 
@@ -94,46 +102,10 @@ const isRasterHero = !post.data.heroImage.toLowerCase().endsWith('.svg');
         </div>
       </div>
 
-      <!-- 5. Related Articles -->
-      {relatedPosts.length > 0 && (
-        <section class="related-section" aria-labelledby="related-heading">
-          <div class="related-header">
-            <h2 id="related-heading" class="related-title">Related Articles</h2>
-            <a href="/blog" class="related-all-link">Browse all →</a>
-          </div>
-
-          <div class="related-grid">
-            {relatedPosts.map((rel) => {
-              const relCatSlug = slugifyCategory(rel.data.category);
-              return (
-                <article class="related-card m3-card">
-                  <a href={`/blog/${rel.id}`} class="related-thumb-link">
-                    <img
-                      src={rel.data.heroImage}
-                      alt={rel.data.heroImageAlt}
-                      class="related-thumb"
-                      loading="lazy"
-                    />
-                  </a>
-                  <div class="related-body">
-                    <div class="related-meta">
-                      <a href={`/blog/category/${relCatSlug}`} class="chip chip-tonal related-chip">
-                        {rel.data.category}
-                      </a>
-                      <time datetime={rel.data.pubDate.toISOString()} class="related-date">
-                        {formatPostDate(rel.data.pubDate)}
-                      </time>
-                    </div>
-                    <h3 class="related-card-title">
-                      <a href={`/blog/${rel.id}`}>{rel.data.title}</a>
-                    </h3>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        </section>
-      )}
+      <!-- 5. Contained Blog List at Bottom End -->
+      <div class="bottom-blog-wrap">
+        <BlogListContainer title={bottomListTitle} posts={bottomPosts} showViewAll={true} />
+      </div>
     </div>
   </article>
 
@@ -162,11 +134,11 @@ const isRasterHero = !post.data.heroImage.toLowerCase().endsWith('.svg');
 
 <style>
   .article-page {
-    padding-top: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+    padding-top: var(--md-page-top);
   }
 
   .article-container {
-    max-width: 900px;
+    max-width: 960px;
   }
 
   .back-link {
@@ -229,7 +201,7 @@ const isRasterHero = !post.data.heroImage.toLowerCase().endsWith('.svg');
   }
 
   .hero-figure {
-    margin: clamp(1.5rem, 1.1rem + 1.5vw, 2.25rem) 0 0;
+    margin: var(--md-space-3) 0 0;
   }
 
   .hero-expand-btn {
@@ -280,108 +252,15 @@ const isRasterHero = !post.data.heroImage.toLowerCase().endsWith('.svg');
   }
 
   .article-body {
-    margin-top: clamp(1.5rem, 1.1rem + 1.5vw, 2.25rem);
-    padding: clamp(1.4rem, 1rem + 2.2vw, 2.75rem);
+    margin-top: var(--md-space-3);
+    padding: var(--md-card-pad);
   }
 
   .article-body .prose {
     margin-inline: auto;
   }
 
-  .related-section {
-    margin-top: clamp(2.75rem, 2rem + 2.5vw, 4rem);
-  }
-
-  .related-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    margin-bottom: 1.15rem;
-  }
-
-  .related-title {
-    margin: 0;
-    font-size: var(--text-h2);
-    font-weight: 750;
-    letter-spacing: -0.02em;
-  }
-
-  .related-all-link {
-    font-size: var(--text-sm);
-    font-weight: 700;
-    color: var(--md-primary);
-  }
-
-  .related-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.1rem;
-  }
-
-  .related-card {
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .related-card:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--md-shadow-md);
-  }
-
-  .related-thumb-link {
-    display: block;
-    border-bottom: 1px solid var(--md-outline-variant);
-    background: var(--md-surface-container);
-  }
-
-  .related-thumb {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
-  }
-
-  .related-body {
-    padding: 1rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.55rem;
-  }
-
-  .related-meta {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.4rem;
-  }
-
-  .related-chip {
-    min-height: 26px;
-    padding: 0.15rem 0.6rem;
-    font-size: 0.72rem;
-  }
-
-  .related-date {
-    font-size: 0.74rem;
-    color: var(--md-on-surface-variant);
-    font-weight: 600;
-  }
-
-  .related-card-title {
-    margin: 0;
-    font-size: 0.98rem;
-    font-weight: 750;
-    line-height: 1.32;
-  }
-
-  .related-card-title a:hover {
-    color: var(--md-primary);
-  }
-
-  @media (max-width: 820px) {
-    .related-grid {
-      grid-template-columns: 1fr;
-    }
+  .bottom-blog-wrap {
+    margin-top: var(--md-space-4);
   }
 </style>

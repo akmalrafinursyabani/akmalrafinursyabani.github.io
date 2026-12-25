@@ -266,19 +266,19 @@ import { profile } from '../data/profile';
 
 <style>
   .hero-section {
-    padding-top: clamp(1.25rem, 0.8rem + 1.8vw, 2.5rem);
-    padding-bottom: clamp(1rem, 0.8rem + 1vw, 1.75rem);
+    padding-top: var(--md-page-top);
+    padding-bottom: var(--md-space-3);
   }
 
   .hero-main {
     position: relative;
     overflow: hidden;
     width: 100%;
-    padding: clamp(2rem, 1.35rem + 3vw, 3.75rem);
+    padding: var(--md-card-pad);
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: 1.1rem;
+    gap: var(--md-space-2);
     background:
       radial-gradient(
         circle at 88% 12%,

@@ -82,8 +82,8 @@ const isBlog = currentPath.startsWith('/blog');
     position: sticky;
     top: 0;
     z-index: 100;
-    padding-top: 0.9rem;
-    padding-bottom: 0.5rem;
+    padding-top: var(--md-space-2);
+    padding-bottom: var(--md-space-1);
     pointer-events: none;
   }
 
@@ -95,8 +95,9 @@ const isBlog = currentPath.startsWith('/blog');
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 0.75rem;
-    padding: 0.45rem 0.55rem;
+    gap: var(--md-space-2);
+    min-height: var(--md-topbar-height);
+    padding: 0.5rem 0.75rem;
     border-radius: var(--md-radius-full);
     background: var(--md-nav-bg);
     border: 1px solid var(--md-outline-variant);

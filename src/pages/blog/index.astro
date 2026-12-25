@@ -64,59 +64,61 @@ const categories = Array.from(categoryMap.values());
 
   <section class="blog-grid-section" aria-label="Blog articles">
     <div class="container">
-      <div class="posts-grid" id="posts-grid">
-        {posts.map((post) => {
-          const catSlug = slugifyCategory(post.data.category);
-          return (
-            <article class="post-card m3-card" data-category={catSlug}>
-              <a href={`/blog/${post.id}`} class="post-thumb-link">
-                <img
-                  src={post.data.heroImage}
-                  alt={post.data.heroImageAlt}
-                  class="post-thumb"
-                  loading="lazy"
-                />
-              </a>
+      <div class="blog-list-container m3-card">
+        <div class="posts-grid" id="posts-grid">
+          {posts.map((post) => {
+            const catSlug = slugifyCategory(post.data.category);
+            return (
+              <article class="post-card" data-category={catSlug}>
+                <a href={`/blog/${post.id}`} class="post-thumb-link">
+                  <img
+                    src={post.data.heroImage}
+                    alt={post.data.heroImageAlt}
+                    class="post-thumb"
+                    loading="lazy"
+                  />
+                </a>
 
-              <div class="post-body">
-                <div class="post-meta">
-                  <a href={`/blog/category/${catSlug}`} class="chip chip-tonal post-cat-chip">
-                    {post.data.category}
-                  </a>
-                  <time datetime={post.data.pubDate.toISOString()} class="post-date">
-                    {formatPostDate(post.data.pubDate)}
-                  </time>
+                <div class="post-body">
+                  <div class="post-meta">
+                    <a href={`/blog/category/${catSlug}`} class="chip chip-sky post-cat-chip">
+                      {post.data.category}
+                    </a>
+                    <time datetime={post.data.pubDate.toISOString()} class="post-date">
+                      {formatPostDate(post.data.pubDate)}
+                    </time>
+                  </div>
+
+                  <h2 class="post-heading">
+                    <a href={`/blog/${post.id}`}>{post.data.title}</a>
+                  </h2>
+
+                  <p class="post-desc">{post.data.description}</p>
+
+                  <div class="post-footer">
+                    <span class="post-readtime">{estimateReadingTime(post.body)}</span>
+                    <a href={`/blog/${post.id}`} class="post-read-link">
+                      Read article →
+                    </a>
+                  </div>
                 </div>
+              </article>
+            );
+          })}
+        </div>
 
-                <h2 class="post-heading">
-                  <a href={`/blog/${post.id}`}>{post.data.title}</a>
-                </h2>
-
-                <p class="post-desc">{post.data.description}</p>
-
-                <div class="post-footer">
-                  <span class="post-readtime">{estimateReadingTime(post.body)}</span>
-                  <a href={`/blog/${post.id}`} class="post-read-link">
-                    Read article →
-                  </a>
-                </div>
-              </div>
-            </article>
-          );
-        })}
+        <p id="empty-filter-msg" class="empty-msg" hidden>
+          No articles found in this category yet.
+        </p>
       </div>
-
-      <p id="empty-filter-msg" class="empty-msg" hidden>
-        No articles found in this category yet.
-      </p>
     </div>
   </section>
 </BaseLayout>
 
 <style>
   .blog-hero {
-    padding-top: clamp(1.5rem, 1rem + 2vw, 2.75rem);
-    padding-bottom: 1.5rem;
+    padding-top: var(--md-page-top);
+    padding-bottom: var(--md-space-3);
   }
 
   .blog-title {
@@ -130,28 +132,39 @@ const categories = Array.from(categoryMap.values());
   .filter-bar {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.55rem;
+    gap: var(--md-space-1);
   }
 
   .blog-grid-section {
-    padding-bottom: 1rem;
+    padding-bottom: 0;
+  }
+
+  .blog-list-container {
+    padding: var(--md-card-pad);
   }
 
   .posts-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    gap: var(--md-pane-gap);
   }
 
   .post-card {
+    background: var(--md-surface-container);
+    border: 1px solid var(--md-outline-variant);
+    border-radius: var(--md-radius-md);
     overflow: hidden;
     display: flex;
     flex-direction: column;
+    transition: transform var(--duration-fast) var(--ease-standard),
+      border-color var(--duration-fast) var(--ease-standard),
+      box-shadow var(--duration-fast) var(--ease-standard);
   }
 
   .post-card:hover {
     transform: translateY(-2px);
-    box-shadow: var(--md-shadow-md);
+    border-color: var(--md-outline);
+    box-shadow: var(--md-shadow-sm);
   }
 
   .post-thumb-link {
@@ -173,10 +186,10 @@ const categories = Array.from(categoryMap.values());
   }
 
   .post-body {
-    padding: 1.25rem;
+    padding: var(--md-subcard-pad);
     display: flex;
     flex-direction: column;
-    gap: 0.65rem;
+    gap: var(--md-space-1);
     flex: 1;
   }
 
