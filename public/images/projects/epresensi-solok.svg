@@ -9,5 +9,5 @@
   <text x="84" y="256" fill="#9FD9AC" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="24" font-weight="700">Location-Based Android Attendance App</text>
   <text x="84" y="308" fill="#BCC8BF" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="17">Kotlin · Jetpack Compose · MVVM · Geofence Check-in Verification</text>
   <rect x="84" y="378" width="390" height="40" rx="20" fill="#1C4B54"/>
-  <text x="279" y="403" text-anchor="middle" fill="#E6F5F8" font-family="monospace" font-size="13">Placeholder · Replace public/images/projects/epresensi.png</text>
+  <text x="279" y="403" text-anchor="middle" fill="#E6F5F8" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="14" font-weight="700">Kotlin · Jetpack Compose · MVVM · Geofencing</text>
 </svg>
