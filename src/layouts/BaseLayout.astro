@@ -20,6 +20,7 @@ interface Props {
   ogImageWidth?: number;
   ogImageHeight?: number;
   noindex?: boolean;
+  skipAnalytics?: boolean;
   articleMeta?: ArticleMeta;
 }
 
@@ -32,6 +33,7 @@ const {
   ogImageWidth = 900,
   ogImageHeight = 450,
   noindex = false,
+  skipAnalytics = false,
   articleMeta,
 } = Astro.props;
 
@@ -118,6 +120,14 @@ const blogPostingJsonLd = articleMeta
 
     {blogPostingJsonLd && (
       <script type="application/ld+json" set:html={blogPostingJsonLd} />
+    )}
+
+    {!skipAnalytics && (
+      <script
+        data-goatcounter="https://akmalrafi.goatcounter.com/count"
+        async
+        src="https://gc.zgo.at/count.js"
+      ></script>
     )}
 
     <!-- Plus Jakarta Sans (Heading & Body) -->
