@@ -4,6 +4,13 @@ import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import { profile } from '../data/profile';
 
+interface ArticleMeta {
+  publishedTime: Date;
+  modifiedTime?: Date;
+  section: string;
+  tags: string[];
+}
+
 interface Props {
   title?: string;
   description?: string;
@@ -12,6 +19,8 @@ interface Props {
   ogImageAlt?: string;
   ogImageWidth?: number;
   ogImageHeight?: number;
+  noindex?: boolean;
+  articleMeta?: ArticleMeta;
 }
 
 const {
@@ -22,11 +31,43 @@ const {
   ogImageAlt = `Ready to build impactful Android app? — ${profile.fullName}`,
   ogImageWidth = 900,
   ogImageHeight = 450,
+  noindex = false,
+  articleMeta,
 } = Astro.props;
 
 const siteBase = Astro.site ?? new URL('https://akmalrafinursyabani.github.io');
 const canonicalUrl = new URL(currentPath, siteBase).toString();
 const ogImageUrl = new URL(ogImage, siteBase).toString();
+const ogType = articleMeta ? 'article' : 'website';
+
+const blogPostingJsonLd = articleMeta
+  ? JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'BlogPosting',
+      headline: title,
+      description,
+      image: [ogImageUrl],
+      datePublished: articleMeta.publishedTime.toISOString(),
+      dateModified: (articleMeta.modifiedTime ?? articleMeta.publishedTime).toISOString(),
+      articleSection: articleMeta.section,
+      keywords: articleMeta.tags.join(', '),
+      mainEntityOfPage: {
+        '@type': 'WebPage',
+        '@id': canonicalUrl,
+      },
+      author: {
+        '@type': 'Person',
+        name: profile.fullName,
+        url: siteBase.toString(),
+        sameAs: [profile.githubUrl, profile.linkedinUrl],
+      },
+      publisher: {
+        '@type': 'Person',
+        name: profile.fullName,
+        url: siteBase.toString(),
+      },
+    })
+  : null;
 ---
 
 <!doctype html>
@@ -36,12 +77,13 @@ const ogImageUrl = new URL(ogImage, siteBase).toString();
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
     <link rel="canonical" href={canonicalUrl} />
     <meta name="theme-color" content="#212523" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
     <!-- Open Graph / Social Link Preview (LinkedIn, WhatsApp, Discord, Facebook) -->
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={profile.fullName} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:title" content={title} />
@@ -53,12 +95,30 @@ const ogImageUrl = new URL(ogImage, siteBase).toString();
     <meta property="og:image:height" content={String(ogImageHeight)} />
     <meta property="og:image:alt" content={ogImageAlt} />
 
+    {articleMeta && (
+      <>
+        <meta property="article:published_time" content={articleMeta.publishedTime.toISOString()} />
+        {articleMeta.modifiedTime && (
+          <meta property="article:modified_time" content={articleMeta.modifiedTime.toISOString()} />
+        )}
+        <meta property="article:author" content={profile.fullName} />
+        <meta property="article:section" content={articleMeta.section} />
+        {articleMeta.tags.map((tag) => (
+          <meta property="article:tag" content={tag} />
+        ))}
+      </>
+    )}
+
     <!-- X / Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
     <meta name="twitter:image:alt" content={ogImageAlt} />
+
+    {blogPostingJsonLd && (
+      <script type="application/ld+json" set:html={blogPostingJsonLd} />
+    )}
 
     <!-- Plus Jakarta Sans (Heading & Body) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />

@@ -12,6 +12,7 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft))
   title="404 — Page Not Found · Akmal Rafi Nursya'bani"
   description="Looks like this page moved or no longer exists. Browse Akmal's latest articles and portfolio."
   currentPath="/404"
+  noindex={true}
 >
   <section class="not-found-section" aria-labelledby="not-found-heading">
     <div class="container">
